@@ -59,5 +59,6 @@ scripts/link-skills.sh
 - 프로토콜 본문은 리뷰 세션에서 확정된 변경만 수정합니다.
 - 확정·기각 어느 결정이든 프로토콜의 변경 이력에 이유를 남깁니다.
 - 외부 스킬이나 글의 문구를 복사하지 않고, 검토를 거쳐 필요한 사상만 흡수합니다.
+- Anthropic·OpenAI 공식 prompting guidance를 최우선 골든 문서로 두고, 다른 업스트림은 그와 충돌하지 않는 범위에서만 흡수합니다. 범위와 대조 지점은 [upstream-sources.md](./upstream-sources.md)의 골든 문서 절에 있습니다.
 
 레포 작업 규칙의 기준은 [AGENTS.md](./AGENTS.md)입니다.

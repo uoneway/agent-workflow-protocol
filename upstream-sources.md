@@ -7,22 +7,32 @@
 
 업스트림 검토 중간 산출물을 별도 기준 문서로 비축하지 않는다. 실제 흡수·기각 판단은 이 문서에 직접 남기고, 프로토콜이나 스킬에는 외부 문구가 아니라 그 판단으로 채택한 사상과 현재 경계만 반영한다.
 
+## 골든 문서
+
+Anthropic·OpenAI 공식 prompting·agent guidance는 골든 문서다(P-0034). 다른 소스의 채택 후보는 먼저 골든 문서와 대조하고, 충돌하면 골든 문서를 따르며 판단을 변경 이력에 남긴다. 명시적 리뷰마다 문턱 없이 다시 확인한다.
+
+현재 범위(2026-10-19 확인, 보존본은 [evidence](research/evidence/2026-10-19-golden-guidance/)):
+
+- **Anthropic** — Claude prompting best practices(모델 공통 living reference), 모델별 프롬프팅 페이지(Fable 5.1·Opus 5.5·Sonnet 5.5·Haiku 5.5), Effort, Agent Skills best practices, Claude Code best practices와 memory·skills·sub-agents 문서.
+- **OpenAI** — Using GPT-6(Astra·Sol·Luna 프롬프팅 가이드), Reasoning·Reasoning best practices, Codex의 prompting·AGENTS.md·skills·subagents·long-running work·permission·auto-review·memories 문서.
+
+
 ## 추적 표
 
 | 소스 | 종류 | 마지막 리뷰 | 지점 |
 |---|---|---|---|
-| mattpocock/skills | repo | 2026-10-11 | v1.3.1 `49dd158` |
-| obra/superpowers | repo | 2026-10-11 | v7.0.0 `bb92a77` |
-| garrytan/gstack | repo (로컬 클론 — fetch만, merge/pull 금지) | 2026-10-11 | 1.91.68.0 `20eb620` (GitHub API로 확인, 로컬 클론 미사용) |
-| aihero.dev | blog | 2026-10-11 | Skills v1.3 변경 안내(2026-10-05) |
-| github/spec-kit | repo | 2026-10-11 | v1.1.3 `0443760` |
-| buildermethods/agent-os | repo | 2026-10-11 | v3.0.0, main `e892e61` |
-| open-gsd/gsd-core (GSD, 활성 계보) | repo | 2026-10-11 | v1.16.0, `next` `651bd2f` |
-| bmad-method (BMAD-METHOD) | repo | 2026-10-11 | v6.12.1 `bda3c59` |
-| Geoffrey Litt | blog | 2026-10-11 | 2026-07-02 이후 새 글 없음 |
-| Anthropic Engineering | blog | 2026-09-06 | 2025 장기 실행 harness·2026 후속 단순화 |
+| mattpocock/skills | repo | 2026-10-19 | v1.3.1 `49dd158` (1.3.2 릴리스 브랜치 대기, 내용 동일) |
+| obra/superpowers | repo | 2026-10-19 | v7.0.0 `bb92a77` |
+| garrytan/gstack | repo (로컬 클론 — fetch만, merge/pull 금지) | 2026-10-19 | 1.91.135.0 `25dbe34` (GitHub API로 확인, 로컬 클론 미사용) |
+| aihero.dev | blog | 2026-10-19 | Skills v1.3 변경 안내(2026-10-05) 이후 새 글 없음 |
+| github/spec-kit | repo | 2026-10-19 | v1.2.1 `9dca9bf`, main `c6a4c18` |
+| buildermethods/agent-os | repo | 2026-10-19 | v3.0.0, main `e892e61` |
+| open-gsd/gsd-core (GSD, 활성 계보) | repo | 2026-10-19 | v1.17.0, `next` `4d8c0ae` |
+| bmad-method (BMAD-METHOD) | repo | 2026-10-19 | v6.12.4 `bab9082`, main(v7 프리뷰) `85186ed` |
+| Geoffrey Litt | blog | 2026-10-19 | 2026-07-02 이후 새 글 없음 |
+| Anthropic Engineering | blog | 2026-10-19 | 2026-10-13 source control 글까지 확인, harness 관련 새 글 없음 |
 | Microsoft Research | paper | 2026-09-06 | CHI 2025 지식노동자 설문 |
-| Anthropic·OpenAI prompting guidance | official docs | 2026-10-11 | Claude Fable 5.1·Opus 5.5·Sonnet 5.5, GPT-6 가이드 |
+| Anthropic·OpenAI prompting guidance (골든 문서) | official docs | 2026-10-19 | Claude prompting best practices·Fable 5.1·Opus 5.5·Sonnet 5.5·Haiku 5.5·Effort·Agent Skills, GPT-6(Astra·6.1 Sol·Luna)·Reasoning·Codex docs(learn.chatgpt.com). Claude Code 2.1.302, Codex CLI 0.163.0. [조사 기록](research/2026-10-19-upstream-and-golden-guidance-review.md) |
 | 사람의 이해 연구 (Willison·Osmani·Storey·Kaufman 외) | blog·paper | 2026-10-11 | [조사 기록](research/2026-10-11-human-understanding-review.md) |
 
 spec-kit·Agent OS·GSD·BMAD-METHOD 4개는 2026-07-12 이식 메커니즘 서베이에서 `setup-workflow` 설계를 위해 처음 조사됐다. 이 문서가 갱신되기 전까지는 추적 표에 등록되지 않은 채 검토 packet에만 있었다.
@@ -50,6 +60,7 @@ spec-kit·Agent OS·GSD·BMAD-METHOD 4개는 2026-07-12 이식 메커니즘 서�
 - **`scripts/link-skills.sh`(비공식 dev-script)의 안전장치** — mattpocock 자신의 유지보수용 스크립트에서 순환 symlink를 거부하는 가드를 참고했다. 우리 현재 배포 스크립트는 직접 도구 경로를 소유하지 않고 dotfiles snapshot을 만든 뒤 dotfiles 설치·검증에 위임한다. 과거 직접 링크 흔적만 안전하게 정리한다.
 - **vercel-labs/skills(`npx skills`, skills.sh 레지스트리 엔진)의 갱신 메커니즘 비교** — mattpocock/skills 자체가 아니라 그걸 배포하는 별도 오픈소스 CLI다. `.skill-lock.json`에 설치 시점 GitHub tree SHA를 저장해뒀다가 `skills update` 실행 시 최신 해시와 비교하는데, **로컬에서 사용자가 그 스킬을 고쳤는지는 전혀 추적하지 않아 업데이트가 있으면 그냥 조용히 덮어쓴다.** 이 반면교사가, 우리 마커 블록·전역 라우팅 마커 양쪽에 `agent-workflow-protocol-hash`(사용자 직접 수정 감지용) 라인을 추가하는 결정의 직접 근거가 됐다 — spec-kit의 자기 콘텐츠 SHA-256 추적과 같은 목적.
 
+- **2026-10-19** — main에 변화 없음. 1.3.2는 릴리스 패키징만 대기 중이며 `diagnosing-bugs`의 mutation 대조(강제 변이가 테스트를 붉게 만드는지 확인)는 P-0035의 ‘실제 실행하는 검사만 검증’과 같은 방향이다.
 - **2026-10 v1.3** — `pr` 스킬의 "되돌릴 수 있는가와 영향 범위"를 Reorient의 판단 우선 순서에 흡수했다(P-0033). 레포 유지보수 자료를 배포 스킬과 분리하는 배치는 `upstream-scout`의 레포 로컬화 근거 중 하나다(P-0032). `implement-spec`·`retro`는 가져오지 않았다. 전자는 이 프로토콜이 Act를 상시 동작으로 두는 방향과 맞지 않고, 후자는 friction log 리뷰가 같은 역할을 한다.
 
 **가져오지 않은 것 / 기각**
@@ -90,6 +101,7 @@ spec-kit·Agent OS·GSD·BMAD-METHOD 4개는 2026-07-12 이식 메커니즘 서�
 - **learn(관찰→학습 승격 루프)** — 처음에는 `docs/LEARNINGS.md` 버퍼에서 반복 규칙을 AGENTS로 승격하는 형태로 가져왔다. P-0020에서 기본 버퍼를 없애고, 운영 마찰은 이 레포의 friction log처럼 명확한 수신처가 있을 때만 capture하며 반복이 확인된 상시 규칙만 AGENTS에 남기도록 더 좁혔다.
 - **ship의 백로그 대조** — "완료 항목을 TODOS와 diff 대조해 자동으로 정리한다"는 개념은 참조했지만, 자동 이동이 아니라 "제안만 하고 실제 삭제는 사용자가 결정"하는 쪽으로 약화시켰다 — User Sovereignty(사용자가 최종 결정)와 우리 쪽의 "강제 대신 가이드" 선호가 둘 다 같은 방향을 가리켜서, 이 지점에서는 원문보다 약하게 가져오는 게 오히려 두 철학 모두에 더 충실했다.
 
+- **2026-10-19 Honest Work** — 1.91.135.0의 ETHOS “Honest Work”에서 보고는 재실행 전까지 주장이고, 자식 agent의 ‘tests pass’는 부모가 재확인하며, 게이트 완화(테스트 skip·timeout 확대·`--no-verify`·golden 재생성)는 이유를 남기는 사람의 결정이라는 세 가지를 P-0035로 흡수했다. “누가 읽고 어떤 결정이 바뀌고 언제 폐기되는지 말할 수 없는 보고서는 ceremony”라는 기준은 이 프로토콜의 문서 원칙과 같다. gate-integrity 카탈로그·탐지기, unattended 모드의 artifact 종료, agent-ready 오류 계약은 도구 수준이라 가져오지 않았다.
 - **2026-10 run·read·assumed 구분** — checkpoint 항목의 확인 방식 표시를 판단을 바꾸는 주장에만 적용하는 형태로 가져왔다(P-0033). 모델 출시마다 프롬프트를 재감사하는 관행은 AGENTS 블록 축소 보류의 비교 조건과 같은 방향이다.
 
 **가져오지 않은 것 / 기각**
@@ -131,6 +143,8 @@ Matt Pocock 스킬의 공식 설명과 변경 의도를 확인하는 1차 저자
 - 2025년 실험의 세션 간 진행 기록과 실제 앱을 사용하는 평가에서, 맥락 이동 시 열린 의도와 검증 증거가 필요하다는 결론을 확인했다. [Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)
 - 2026년 후속 실험이 강제 context reset·고정 sprint 구조를 제거하고 평가 빈도를 낮춘 사례에서, 과거 모델의 한계를 보충하던 절차는 영구 불변식이 아니라 제거 실험 대상이라는 원칙을 강화했다. 실제 산출물 기반 독립 평가는 유지했다. [Harness design for long-running application work](https://www.anthropic.com/engineering/harness-design-long-running-apps)
 
+- 2026-10-19 확인: 2026-09-06 이후 글은 2026-10-13 “Redesigning source control at Anthropic”뿐이며 harness·프롬프팅과 무관하다. 2026-10-11 기록의 “2026-04-23 이후 글 없음”은 부정확했고 2026-05-25 “How we contain Claude across products”가 있다. 둘 다 흡수 대상은 아니다.
+
 **가져오지 않은 것 / 경계**
 
 - 특정 benchmark harness의 구조를 일반 개발 프로토콜로 복제하지 않았다. 목표·경계·증거는 유지하되 세션·sprint·평가 횟수를 고정하지 않는다.
@@ -144,6 +158,8 @@ Matt Pocock 스킬의 공식 설명과 변경 의도를 확인하는 1차 저자
 당시 모델별 이름·가격·effort 권장표는 빠르게 낡지만, 그 결론을 만든 공식 문서의 정확한 표현은 이후 워크플로우 단순화를 재평가할 evidence다. P-0024에 따라 조사 synthesis와 참조 원문 목록을 장기 보존하고, 당시 snapshot은 기본 읽기 경로 밖의 evidence archive로 재분류한다. 다음 모델 세대에서는 과거 snapshot을 현재 사실로 갱신하지 않고 새 원천을 별도 시점의 evidence로 더한다.
 
 2026-10-11에는 Claude Fable 5.1·Opus 5.5·Sonnet 5.5와 GPT-6 가이드를 확인했다. 결과 우선과 단독으로 읽히는 마지막 메시지, 검토 가능한 결과와 함께 하는 승인 요청을 P-0033에 반영했다. 내부 추론 재현 요청을 피하고 사용자 지시 우선 범위를 밝히는 저작 규율은 `skills/README.md`에 넣었다. 지시 민감도가 높아졌다는 이유만으로 AGENTS 블록을 줄이는 안은 같은 사례의 모델별 비교 전까지 보류했다.
+
+2026-10-19에는 이 소스를 골든 문서로 올리고(P-0034) 현재 페이지들을 verbatim 보존했다. 검증으로 인정되는 검사와 미수행 검사 보고(Sonnet 5.5·Haiku 5.5), 승인을 검토 가능한 결과 뒤 마지막 단계로 두는 허락 불필요 범주(GPT-6), 멈춤 사유가 아닌 형태(Opus 5.5), 문제 설명·아이디어 요청은 평가로 끝냄(Fable 5.1·Sonnet 5.5), 사용자 지시 > 스킬 > AGENTS 우선순위(GPT-6)를 P-0035~P-0037로 흡수했다. Claude Code 2.1.277의 AGENTS.md 직접 읽기로 CLAUDE.md 포인터 기본값을 폐기했고(P-0038), Codex 스킬 설명 예산과 Agent Skills의 자유도·500줄 규칙은 skills/README에 넣었다. Codex 위임 조건 문장과 goal mode의 Verification 항목은 가져오지 않았다(P-0039). 조사 기록: [2026-10-19](research/2026-10-19-upstream-and-golden-guidance-review.md).
 
 2026-09-15에는 OpenAI의 [Rethinking skills and prompts for GPT-6 Astra](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra)를 현재 실행본과 대조해 P-0028~P-0030으로 반영했다. 기존 실행 위임 인정, 읽기·검증의 충분 조건, setup·research의 조건부 참고 경로, scout의 지정 검토 범위를 채택했다. 특정 모델에 대한 신뢰만으로 보호 장치를 제거하거나 짧은 스킬까지 일괄 분할하는 안은 기각했다. 당시 관찰·해석·한계는 [조사 기록](research/2026-09-15-gpt-6-astra-skills-source-review.md)에 보존한다. 실제 모델 간 성능 개선 폭을 측정한 결과는 아니다.
 
@@ -164,6 +180,8 @@ CHI 2025의 지식노동자 319명 설문은 생성형 AI에 대한 높은 신�
 - **마커 블록 + 최소 주입** — `<!-- start/end -->` 마커 사이에만 관리 섹션을 두고, 규칙 본문 전체가 아니라 포인터·불변식 요약만 넣는 패턴. GSD의 렌더링 방식, Agent OS v1.3의 폐기 교훈과 함께 이 패턴을 세 번 확인한 뒤 확신을 굳혔다.
 - **constitution 패턴** — `.specify/memory/constitution.md`는 템플릿(형식)만 이식하고 내용·semver 관리는 레포가 소유한다. 이게 "프로토콜 불변식을 레포 안에 어떻게 사본으로 둘 것인가"라는 질문에 대한 정답 형태로 읽혔다 — 복제 동기화 문제가 아니라 레포별 승인(ratify) 문제로 재정의하게 해줬다. 우리 AGENTS.md 마커 블록도 같은 철학이다: 프로토콜 전문을 복사하지 않고, 요약 + 레포별 설정만 담는다.
 - **version 필드** — 매니페스트의 버전 필드가 "버전 스탬프 + 갱신 감지"라는 채택 후보의 근거 중 하나였다(gstack VERSION과 함께). 최종적으로는 release 버전이 아니라 `P-NNNN` 연번으로 구체화했다(gstack 항목 참고).
+
+- **2026-10-19 converge append-only** — v1.2.1이 전달(delivery)과 전달 뒤 보존(persistence)을 분리하고, converge는 남은 작업만 더하며 의도를 코드에 맞춰 고쳐 쓰지 않는다고 규정했다. “코드 승인은 문서화된 의도에 대한 동의가 아니다”는 P-0035의 ‘완료 검사는 합의된 결과를 고쳐 쓰지 않는다’로 흡수했다. persistence 방식 선택지는 가져오지 않았다.
 
 **가져오지 않은 것 / 기각**
 
@@ -203,6 +221,8 @@ CHI 2025의 지식노동자 319명 설문은 생성형 AI에 대한 높은 신�
 - **마커 렌더링 + 갱신 모드** — CLAUDE.md의 마커 7섹션을 `.planning/` 문서에서 렌더링하되 재생성이 멱등이고 마커 밖 사용자 영역은 보존한다는 설계, 그리고 SessionStart 훅이 새 버전을 감지하면 changelog를 보여주고 확인받은 뒤에만 재설치하는 흐름을, 우리 갱신 모드(마커의 `P-NNNN` 스탬프와 프로토콜 변경 이력의 마지막 행을 비교 → 그 사이 변경분을 보여줌 → 승인 후 마커 안쪽만 재렌더링)로 가져왔다.
 - **단일 소스 참조 설계의 반면교사** — 11,376줄에 달하는 install.js가 16개 런타임을 정규식 콘텐츠 치환으로 지원하는 것을 보고, "콘텐츠를 변환해서 복사하는" 방식이 아니라 "심볼릭 링크로 단일 소스를 참조하는" 우리 스킬 설치 방식(`scripts/link-skills.sh`)이 옳은 방향이라는 확신을 얻었다.
 
+- **2026-10-19 fail-closed 검증** — v1.17.0의 검증 모듈은 `passed`만 완료로 인정하고 stale·missing·unparseable은 모두 완료에서 제외한다. STATE.md 쓰기는 단언과 범위를 선언하고 결과를 재읽어 검증한다. 구현 수준이라 프로토콜 문구로는 가져오지 않았고, P-0035의 ‘못 한 검사는 완료가 아니다’를 뒷받침하는 사례로만 둔다.
+
 **가져오지 않은 것 / 기각**
 
 - **map-codebase(ARCHITECTURE 역생성)** — 병렬 mapper가 `.planning/codebase/`에 STACK/ARCHITECTURE/CONVENTIONS 등 7개 문서를 역생성하는 기능. 무거운 작업이라 `setup-workflow`의 범위 밖으로 뒀다 — brownfield 레포에서 정말 필요하면 별도 세션으로 제안만 하는 선까지만 남겼다.
@@ -214,6 +234,8 @@ CHI 2025의 지식노동자 319명 설문은 생성형 AI에 대한 높은 신�
 가장 많이 조사하고 가장 적게 가져온 소스. "이 정도 규모의 장치는 우리한테 과하다"는 판단 기준을 세우는 데 반면교사로 크게 기여했다.
 
 2026-10 v6.11~6.12에서 스스로 핵심 스킬을 14개에서 8개로 줄이고, 효과 없던 reviewer 페르소나를 제거하고, 사람이 변경을 블록 단위로 이해하는 walkthrough를 추가했다. 축소 방향과 "사람의 주의는 희소하다"는 전제를 P-0033의 근거로 썼고, walkthrough는 이해 유지 영역의 선택적 도구로만 반영했다.
+
+2026-10-19 main(v7 프리뷰)에서 Product Owner 에이전트가 spec·ticket·correct-course를 대체하고, deep-recon이 코드·git에서 인용 가능한 사실만 답하며 추천하지 않는 Codebase 모드를 얻었고, 리뷰 렌즈는 세션 로그에서 절반이 테스트·포매터를 돌린 것이 확인된 뒤 inspect-only가 됐다. 사실/추천 분리는 P-0033의 근거 연결과 중복이라 기각했고(P-0039), inspect-only는 이 레포에서 같은 마찰이 관찰될 때까지 보류했다. 모델 행동을 바꾸지 않는 문구를 잘라내는 “cut mode”는 skills/README의 저작 규율과 같은 방향이다.
 
 **가져온 것**
 

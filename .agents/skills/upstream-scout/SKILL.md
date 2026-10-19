@@ -5,7 +5,7 @@ description: Check tracked upstream changes during scheduled detection or an exp
 
 # Upstream Scout
 
-Read `upstream-sources.md` for the tracked sources and their saved review points. For an explicit review request, investigate the named source, version, or question even when it falls below the scheduled-detection thresholds. Otherwise compare each tracked source with its saved point using these thresholds:
+Read `upstream-sources.md` for the tracked sources and their saved review points. The Anthropic and OpenAI official prompting guidance listed in its golden-documents section is the highest-priority source: review it in every explicit review regardless of thresholds, and check each adoption candidate from another source against it. Report a candidate that conflicts with the golden documents as rejected unless repository measurements show otherwise. For an explicit review request, investigate the named source, version, or question even when it falls below the scheduled-detection thresholds. Otherwise compare each tracked source with its saved point using these thresholds:
 
 - For versioned sources, start substantive review only when the minor or major version changed.
 - For unversioned repositories or blogs, start only for a meaningful new post, commit, or feature.

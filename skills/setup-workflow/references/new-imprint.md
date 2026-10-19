@@ -6,4 +6,4 @@ Create or designate one `VISION.md`-equivalent only when product purpose, audien
 
 Render the bundled [PROTOCOL_STAMP](../PROTOCOL_STAMP) into [agents-block.md](../templates/agents-block.md), append the block once to `AGENTS.md`, and use [marker-hash.sh](../scripts/marker-hash.sh) `stamp` to replace the hash placeholder. Preserve all existing content outside the managed markers.
 
-If Claude Code is in use and `CLAUDE.md` is absent, offer a thin `@AGENTS.md` pointer; never replace an existing file automatically. Return to the entrypoint's verification and reporting requirements.
+Do not create `CLAUDE.md`; Claude Code 2.1.277 and later and Codex read `AGENTS.md` directly. If a substantive `CLAUDE.md` already exists, Claude Code will not read `AGENTS.md`, so tell the user and let them choose between replacing it with a thin `@AGENTS.md` pointer and keeping their current layout; never replace an existing file automatically. Offer a pointer only for a tool or version that cannot read `AGENTS.md`. Return to the entrypoint's verification and reporting requirements.
