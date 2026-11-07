@@ -27,7 +27,7 @@ When confirming the agreement, you may play back the outcome and boundaries you 
 
 Alignment is sufficient when these five parts are shared, including what is already clear from the request:
 
-1. observable outcome;
+1. observable outcome, stated as a result rather than a feature list;
 2. example or evidence that will show success;
 3. boundaries to preserve;
 4. decisions delegated to the agent;

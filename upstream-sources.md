@@ -34,6 +34,7 @@ Anthropic·OpenAI 공식 prompting·agent guidance는 골든 문서다(P-0034). 
 | Microsoft Research | paper | 2026-09-06 | CHI 2025 지식노동자 설문 |
 | Anthropic·OpenAI prompting guidance (골든 문서) | official docs | 2026-10-19 | Claude prompting best practices·Fable 5.1·Opus 5.5·Sonnet 5.5·Haiku 5.5·Effort·Agent Skills, GPT-6(Astra·6.1 Sol·Luna)·Reasoning·Codex docs(learn.chatgpt.com). Claude Code 2.1.302, Codex CLI 0.163.0. [조사 기록](research/2026-10-19-upstream-and-golden-guidance-review.md) |
 | 사람의 이해 연구 (Willison·Osmani·Storey·Kaufman 외) | blog·paper | 2026-10-11 | [조사 기록](research/2026-10-11-human-understanding-review.md) |
+| DietrichGebert/ponytail | repo (정기 탐지는 major 변화만) | 2026-10-30 | Ponytail 5, main `96608e0` (2026-10-29). [조사 기록](research/2026-10-30-ponytail-review.md) |
 
 spec-kit·Agent OS·GSD·BMAD-METHOD 4개는 2026-07-12 이식 메커니즘 서베이에서 `setup-workflow` 설계를 위해 처음 조사됐다. 이 문서가 갱신되기 전까지는 추적 표에 등록되지 않은 채 검토 packet에만 있었다.
 
@@ -246,3 +247,24 @@ CHI 2025의 지식노동자 319명 설문은 생성형 AI에 대한 높은 신�
 - **해시 매니페스트 기반 3분류 재설치** — 미변경 stock 파일은 덮어쓰고, 사용자 추가 파일은 보존하고, 사용자가 수정한 stock 파일은 새 버전 설치 + 기존본을 `.bak`으로 백업하는 정교한 3분류 시스템. "마커 경계 + '존재하는 파일은 불가침'만으로 충분한 규모"라고 판단해 완전히 기각했다 — 코드 유지비가 얻는 이득을 초과한다고 봤다.
 - **config.toml(팀, 커밋) / config.user.toml(개인, gitignore) 2스코프 설정** — 팀·개인 설정을 분리하는 아이디어는 참고했지만 도입하지 않았다. 예전에는 마커 안의 작은 레포 설정으로 충분하다고 봤고, P-0022 이후 마커 자체도 실행 원칙과 라우팅만 가지므로 별도 설정 계층이 필요 없다.
 - **모놀리식 대량 이식(스킬 수십 개 + `_bmad/` 트리, installer 1,745줄)** — 가장 강력한 반면교사. "setup이 이 규모를 흉내내면 유지보수가 본업(워크플로우 자체를 다듬는 일)을 잡아먹는다"는 판단 그대로 `setup-workflow`의 기각 기록에 남겼다.
+
+---
+
+### DietrichGebert/ponytail
+
+"게으른 시니어 개발자" 프롬프트 하나와 그것을 여러 호스트에 싣는 어댑터·커맨드·텔레메트리로 이루어진 코드 경제성 스킬. 2026-10-30에 Claude(Fable 5.1)와 Codex(GPT-6 Astra)의 2라운드 토론으로 검토했고 2026-11-08 사용자 리뷰에서 P-0040~P-0042로 확정했다. 코드의 형태를 다루는 소스라 절차·정보 소유권을 다루는 이 프로토콜과 층이 다르지만, 질문·범위·검사·리뷰 면책까지 건드려 "옆에 그냥 설치"도 안전하지 않다고 판단했다. [조사 기록](research/2026-10-30-ponytail-review.md)
+
+**가져온 것**
+
+- **`shortcut:` 주석의 재검토 트리거** — 의도적 한계를 코드 옆에 "한계 + 언제 다시 볼지" 형식으로 남기는 발상을 mark에 흡수했다(P-0040). 마커 단어는 가져오지 않고 레포 `AGENTS.md`가 정하게 했으며, 사용자 결정으로 주석의 독자를 다음 agent로 못박고 영어로 쓰게 했다. grep으로 원장을 파생하는 방식은 우리 "파생 뷰" 원칙과 같다.
+- **"해법에는 게으르되 변경에는 게으르지 않다"** — 호출자·테스트·fixture까지 완결한다는 책임을 Act의 범위 완결 문장에 구현 사례로 참고했다(P-0041). 주 근거는 Fable 5.1 "Delivering work"이고, ponytail 벤치마크는 스킬 묶음 비교라 이 문장의 효과를 측정한 것으로 적지 않는다.
+- **paired run 규율** — 규칙 변경마다 현재 버전과 비교 실행하는 태도를 참고해 P-0041의 4회 비교 파일럿을 issue로 두었다. 도구 제한(shell 금지)·표본(실행 검사 18/39)·묶음 효과 같은 측정의 한계도 함께 기록했다.
+
+**가져오지 않은 것 / 기각**
+
+- **"a decision, not a finding"** — 한계를 적은 shortcut을 리뷰에서 면책하는 규칙. 기록된 한계가 합의된 결과를 위반하거나 재검토 조건이 충족됐을 때 Act의 "게이트 완화는 Align 결정"과 충돌한다(P-0042).
+- **모호한 요청의 최소 버전 강제** — "core job"을 agent가 크기만으로 정하게 된다. 가장 작은 해석과 가장 근거 있는 해석은 다르며, 위임되지 않은 제품 결과를 정할 때 Align과 충돌한다. GPT-6의 과잉 질문 경고는 목표 축소 권한이 아니다.
+- **분기·루프 기준 영구 검사 의무** — Fable 5.1 "scratch scripts and quick checks need not be kept"와 레포 관례에 따른 테스트 유지 지침에 직접 충돌한다. 레포별 코딩 규칙에 맡긴다.
+- **재사용 사다리·절대 자르지 않는 목록** — 내용은 골든 문서와 같은 방향이지만 순서가 보편적이지 않고(암호·날짜·파싱은 직접 구현보다 의존성이 안전) Anthropic이 Opus 4.5·4.6 조건부 처방으로 적은 것이라 영구 절차화하지 않는다. 과잉 구현이 보이는 레포의 코딩 규칙이나 ponytail 설치로 적용하고, 반복 지시가 생기면 friction log `반복`으로 올린다.
+- **레벨(lite/full/ultra)·band/board 텔레메트리·review/audit/debt 커맨드·다중 호스트 어댑터** — 도구 수준이거나 호스트 기능과 겹친다.
+- **기본 동반 설치 권고** — 위 충돌 둘과 결합 효과 미측정을 이유로 보류. 필요가 확인된 레포에서 workflow 마커 밖의 코딩 규칙이나 선택적 스킬로 쓴다.
