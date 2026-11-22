@@ -1,7 +1,9 @@
 # Evidence preservation
 
-Preserve evidence close to its original form when source volatility, reacquisition cost, exact wording/schema/measurements, or reinterpretation value justifies it. Follow the repository's archive convention; otherwise use `docs/_research/evidence/<slug>/`. Link the archive from the synthesis, outside the default reading path.
+Read this when a decision rests on material that would be costly or impossible to get again.
 
-Subject to license, security, and privacy, prefer original exports, measurements, responses, or snapshots over rewritten copies. When full preservation is unsafe or not permitted, retain a stable locator, version and access date, minimal necessary excerpts, and a hash or archive identifier when useful. Keep private transcripts and sensitive data out of public git; record their access class and storage location or preserve redacted/synthetic evidence instead.
+Keep the evidence close to its original form: an export, the measurements, the response, a snapshot. Follow the repository's archive convention; without one, use an `evidence/<slug>/` directory beside the report. Link it from the report, and keep it out of what an agent reads by default.
 
-Record preserved paths and integrity identifiers in the synthesis's source inventory. Preserve earlier evidence unchanged; add new evidence with its observation date. A source-less copy or a rewrite that could be mistaken for the original is not evidence.
+License, security, and privacy come first. When keeping the whole original is unsafe or not permitted, keep a stable locator, the version and access date, the smallest necessary excerpt, and a hash or archive identifier when that helps. Keep private transcripts and sensitive data out of a public repository; record where they are held and who may read them, or keep a redacted or synthetic version.
+
+Record each preserved path, with a hash when integrity matters, in the report's source list. Leave earlier evidence unchanged and add new evidence with its date. A copy without a source, or a rewrite that could be mistaken for the original, is not evidence.

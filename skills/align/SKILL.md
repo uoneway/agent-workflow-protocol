@@ -1,42 +1,36 @@
 ---
 name: align
-description: Resolve material questions about outcomes, boundaries, and delegation when the user asks to align, shape a change, or choose an approach.
+description: "Settle an open choice about the outcome, scope, or approach of a change before committing to it. Use when asked to align, plan, shape a change, or choose between approaches (방향 잡자, 어떻게 할지 정하자)."
 ---
 
 # Align
 
-Recover the outcome, boundaries, and delegation already established by the current request and earlier agreement. Resolve only the material gaps needed for the next action. Alignment is the agreement itself; a document is optional.
+Start from the outcome, boundaries, and delegation the current request and earlier agreement already establish, and settle only what is still open and would change the next action. The agreement is the alignment; a document is optional.
 
-Inspect the environment and current behavior before asking about facts you can discover. When direction is open, show two or three materially different approaches and their trade-offs.
+Send each unknown to the source that can answer it:
 
-Where this skill conflicts with the user's explicit instruction, follow the user within the authority they hold.
+- facts about the code, history, configuration, or live state: find out yourself before asking;
+- goals and preferences: ask the user, unless they delegated the choice;
+- irreversible external effects, spending, or access only the user can grant: act only within authorization already given, and ask when new authority or a wider scope is needed;
+- outside facts: research them, after narrowing the question with what the repository shows;
+- questions that need to be seen or tried: build a prototype.
 
-Ask about unsettled decisions that could change the outcome or boundaries. Group questions when seeing them together helps the user compare choices or notice a missing perspective. Give a recommended answer for each. State dependencies when an answer rests on an unsettled premise, and adapt any further questions to the response.
+Learn why the user wants the outcome when the reason is not already clear. With the reason you can make the unstated choices the way they would.
 
-Route each unknown to its best source:
+When the direction is open, show the materially different approaches with their trade-offs and recommend one. Ask about the decisions that could change the outcome or its boundaries, together when seeing them side by side helps the user compare, each with your recommendation and worded so that agreeing takes one word. Say when an answer depends on something still unsettled.
 
-- inspect code, history, configuration, and live state for local facts;
-- ask the user about goals and preferences, unless they explicitly delegated the choice;
-- require authorization for irreversible external effects, spend, or access only the user can grant; reuse existing authorization within its scope, and ask when new authority or a changed scope is needed;
-- research external facts after narrowing the question with available local evidence;
-- prototype when the answer requires seeing or trying an interaction.
+If you are about to recommend a different direction from the one the user holds, test your own premise first: whether the problem can be avoided, whether the approach departs from common practice, whether others tried it and dropped it. The user's direction is the default; name the context it misses and what being wrong would cost.
 
-Before proposing a material direction change, challenge the premise once: can the problem be avoided, is the approach unusually different from established practice, and did others abandon it? The user's current direction remains the default. Name the missing context and cost of being wrong when recommending a change.
+Alignment is enough when these are shared, counting what the request already made clear:
 
-When confirming the agreement, you may play back the outcome and boundaries you understood, marking guesses as guesses. A playback is a way to confirm the five parts below, not a substitute for them.
+1. the observable outcome and why it is wanted, stated as a result and not a feature list;
+2. the example or evidence that will show success;
+3. the boundaries to keep;
+4. the decisions left to the agent;
+5. the findings that would bring the work back for alignment.
 
-Alignment is sufficient when these five parts are shared, including what is already clear from the request:
+Do not work through every design branch. Reversible implementation choices and questions that doing the work will answer stay with the agent.
 
-1. observable outcome, stated as a result rather than a feature list;
-2. example or evidence that will show success;
-3. boundaries to preserve;
-4. decisions delegated to the agent;
-5. findings that require alignment again.
+If the user asked for the work to be carried out and nothing material is open, carry it out through its checks. If they asked to discuss or review, finish with the recommendation. An open decision blocks only the work that depends on it; work the user defers goes in the project's one backlog source.
 
-Do not exhaust every design branch. Leave reversible implementation choices and questions answerable by execution to the agent.
-
-Keep the agreement in the conversation when the same context will act on it. Write a short issue or `docs/workstreams/<slug>.md` only when the agreement must cross to another session, agent, person, or worktree. Include the five parts above; omit file lists, task progress, commands, and facts derivable from git or code.
-
-Use `cold-read` only when another executor must start from the agreement alone, ambiguity is expensive, self-review is risky, prior handoffs failed in this area, or the user requests it.
-
-If execution was requested and no material decision remains, continue through the agreed work and its necessary verification. If the request was only to discuss or review, finish with the recommendation. Ask for a start, defer, or stop decision only when that choice remains open; deferred work belongs in the project's single backlog source. An unresolved decision blocks only work that depends on it.
+Keep the agreement in the conversation when the same context will act on it. At a handoff, add to the existing issue only the intent, boundaries, and acceptance evidence the next executor would otherwise lack, with the commit the agreement was written at; create a separate short document only when no issue can carry them. Leave out file lists, progress, commands, and anything git or the code already shows. The user can call `cold-read` for an independent audit of a handoff.

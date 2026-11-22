@@ -1,4 +1,4 @@
 interface:
   display_name: "Workflow Research"
-  short_description: "Research external facts for a workflow decision"
-  default_prompt: "Use $workflow-research to investigate this decision."
+  short_description: "Research an outside fact for a project decision"
+  default_prompt: "Use $workflow-research to find out what the primary sources say about this decision."

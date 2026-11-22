@@ -9,9 +9,11 @@
 
 ## 골든 문서
 
-Anthropic·OpenAI 공식 prompting·agent guidance는 골든 문서다(P-0034). 다른 소스의 채택 후보는 먼저 골든 문서와 대조하고, 충돌하면 골든 문서를 따르며 판단을 변경 이력에 남긴다. 명시적 리뷰마다 문턱 없이 다시 확인한다.
+Anthropic·OpenAI 공식 prompting·agent guidance는 골든 문서다(P-0034). 다른 소스의 채택 후보는 먼저 골든 문서와 대조하고, 충돌하면 골든 문서를 따르며 판단을 `docs/decisions.md`에 남긴다. 명시적 리뷰마다 문턱 없이 다시 확인한다.
 
-현재 범위(2026-10-19 확인, 보존본은 [evidence](research/evidence/2026-10-19-golden-guidance/)):
+2026-11-19~20에 Claude Fable 5.2·Opus 5.5 프롬프팅 가이드, claude.dev 블로그(검증·코드 리뷰), "Using GPT-6.2"와 "Prompting GPT-6.2 in Codex", OpenAI 개발자 블로그를 다시 읽었다. 그 요약과 출처는 `~/dotfiles/VISION.md`의 Sources에 있고, 이 레포에는 보존본을 두지 않았다.
+
+이전 범위(2026-10-19 확인, 보존본은 [evidence](research/evidence/2026-10-19-golden-guidance/)):
 
 - **Anthropic** — Claude prompting best practices(모델 공통 living reference), 모델별 프롬프팅 페이지(Fable 5.1·Opus 5.5·Sonnet 5.5·Haiku 5.5), Effort, Agent Skills best practices, Claude Code best practices와 memory·skills·sub-agents 문서.
 - **OpenAI** — Using GPT-6(Astra·Sol·Luna 프롬프팅 가이드), Reasoning·Reasoning best practices, Codex의 prompting·AGENTS.md·skills·subagents·long-running work·permission·auto-review·memories 문서.
@@ -21,11 +23,11 @@ Anthropic·OpenAI 공식 prompting·agent guidance는 골든 문서다(P-0034). 
 
 | 소스 | 종류 | 마지막 리뷰 | 지점 |
 |---|---|---|---|
-| mattpocock/skills | repo | 2026-10-19 | v1.3.1 `49dd158` (1.3.2 릴리스 브랜치 대기, 내용 동일) |
-| obra/superpowers | repo | 2026-10-19 | v7.0.0 `bb92a77` |
-| garrytan/gstack | repo (로컬 클론 — fetch만, merge/pull 금지) | 2026-10-19 | 1.91.135.0 `25dbe34` (GitHub API로 확인, 로컬 클론 미사용) |
+| mattpocock/skills | repo | 2026-11-22 | `abeeaf9` (2026-11-19). `research`와 `grilling`은 "새 컨텍스트로 시작" 문구만 추가됨 |
+| obra/superpowers | repo | 2026-11-22 | v7.0.2 `22f0b46`. brainstorming이 크게 바뀜(묻기 전에 조사, 이유 묻기) |
+| garrytan/gstack | repo (로컬 클론 — fetch만, merge/pull 금지) | 2026-11-22 | v1.102.1.0 `f71e785`. `context-restore`·`context-save`·`office-hours`만 읽음 |
 | aihero.dev | blog | 2026-10-19 | Skills v1.3 변경 안내(2026-10-05) 이후 새 글 없음 |
-| github/spec-kit | repo | 2026-10-19 | v1.2.1 `9dca9bf`, main `c6a4c18` |
+| github/spec-kit | repo | 2026-11-22 | v1.4.3 `a4d5712`. `clarify`·`plan`·`constitution`만 읽음 |
 | buildermethods/agent-os | repo | 2026-10-19 | v3.0.0, main `e892e61` |
 | open-gsd/gsd-core (GSD, 활성 계보) | repo | 2026-10-19 | v1.17.0, `next` `4d8c0ae` |
 | bmad-method (BMAD-METHOD) | repo | 2026-10-19 | v6.12.4 `bab9082`, main(v7 프리뷰) `85186ed` |
@@ -34,11 +36,26 @@ Anthropic·OpenAI 공식 prompting·agent guidance는 골든 문서다(P-0034). 
 | Microsoft Research | paper | 2026-09-06 | CHI 2025 지식노동자 설문 |
 | Anthropic·OpenAI prompting guidance (골든 문서) | official docs | 2026-10-19 | Claude prompting best practices·Fable 5.1·Opus 5.5·Sonnet 5.5·Haiku 5.5·Effort·Agent Skills, GPT-6(Astra·6.1 Sol·Luna)·Reasoning·Codex docs(learn.chatgpt.com). Claude Code 2.1.302, Codex CLI 0.163.0. [조사 기록](research/2026-10-19-upstream-and-golden-guidance-review.md) |
 | 사람의 이해 연구 (Willison·Osmani·Storey·Kaufman 외) | blog·paper | 2026-10-11 | [조사 기록](research/2026-10-11-human-understanding-review.md) |
+| anthropics/skills | repo | 2026-11-22 | `e4bb5d9` (2026-11-16). `doc-coauthoring`의 독자 테스트를 읽음 |
+| openai/skills | repo | 2026-11-22 | `49f948f` (2026-06-24). `define-goal`, `notion-research-documentation`을 읽음 |
 | DietrichGebert/ponytail | repo (정기 탐지는 major 변화만) | 2026-10-30 | Ponytail 5, main `96608e0` (2026-10-29). [조사 기록](research/2026-10-30-ponytail-review.md) |
 
 spec-kit·Agent OS·GSD·BMAD-METHOD 4개는 2026-07-12 이식 메커니즘 서베이에서 `setup-workflow` 설계를 위해 처음 조사됐다. 이 문서가 갱신되기 전까지는 추적 표에 등록되지 않은 채 검토 packet에만 있었다.
 
 ## 소스별 흡수 기록
+
+### 2026-11-22 리뷰
+
+다섯 배포 스킬을 비슷한 일을 하는 유명 스킬과 비교했다. 결정과 기각 이유는 `docs/decisions.md`의 P-0048에 있다.
+
+| 소스 | 가져온 발상 | 가져오지 않은 것 |
+|---|---|---|
+| anthropics/skills `doc-coauthoring` | 새 독자에게 답을 아는 질문을 해서 오독을 잡는다. `cold-read`가 독자의 목표·경계·첫 행동 진술을 의도와 비교한다 | 고정된 질문 개수 |
+| obra/superpowers `brainstorming` | 결과를 원하는 이유를 알아야 말하지 않은 선택을 대신 정할 수 있다. `align` 1번 항목 | 승인 전 구현 금지, 작업마다 필수 리뷰, 강조 문구 |
+| mattpocock/skills `grilling` | 동의가 한마디로 끝나게 질문을 쓴다 | 열린 질문을 모두 소진한 뒤 확인을 기다리는 것(이전에 기각) |
+| garrytan/gstack `context-restore` | 저장 시점의 커밋을 적어 두면 그 뒤 변화를 git에서 읽을 수 있다. `orient`와 `align`의 인계 | 체크포인트 저장소, 복원 뒤 선택 메뉴 |
+| Claude Code `deep-research` | 조사의 종료 조건. `workflow-research` | 도구 호출 횟수 상한, 조정자는 읽지 않는다는 규칙 |
+| github/spec-kit `clarify` | 없음 | 질문 다섯 개 상한, 한 번에 하나씩 묻기, 고정 분류표 |
 
 2026-10-11 리뷰의 공통 판단은 [조사 기록](research/2026-10-11-human-understanding-review.md)에 있고 P-0032·P-0033으로 반영했다. 아래 각 소스에는 그 리뷰에서 가져온 것과 가져오지 않은 것만 덧붙인다.
 
