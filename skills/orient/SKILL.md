@@ -7,7 +7,7 @@ description: "Recover where work stands and recommend the next step. Use when th
 
 Take intent and delegation from the conversation and any work agreement. Take current state from the sources that own it, and check each claim about state there.
 
-Read the applicable `AGENTS.md`. Consult the product direction (`VISION.md` or its equivalent) when it affects the next choice, and decision records when their boundaries matter. Then inspect whichever live sources could change that choice: code, recent changes, git status and history, branches, worktrees, issues, pull requests, sessions, verification results, and whether finished work has reached where it runs (pushed, published, deployed). These are places to look, not a list to work through.
+Read the applicable `AGENTS.md`. Consult the product direction (`VISION.md` or its equivalent) when it affects the next choice, and decision records when their boundaries matter. Then inspect whichever live sources could change that choice: code, recent changes, git status and history, branches, worktrees, issues, pull requests, sessions, verification results, and whether finished work has reached where it runs (pushed to the remote others pull from, published, deployed). These are places to look, not a list to work through.
 
 The default branch often lags active work, so look at other branches and worktrees before concluding where things stand. When an agreement or handoff records the commit it was written at, read what changed since that commit instead of guessing.
 

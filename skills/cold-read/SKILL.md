@@ -10,7 +10,7 @@ Give a fresh-context agent the handoff and every source it sends the real execut
 
 Ask the reader for two things:
 
-- its own statement of the goal, the boundaries, and the first action it would take. Compare that with what was intended. A confident misreading produces no question, so this is how it gets caught.
+- its own statement of the goal, the boundaries, and the first action it would take. Compare that with what was intended. If you do not know the intent, because the audit was requested in a session that did not write the handoff, say that the comparison could not be made and list the readings the user has to confirm. A confident misreading produces no question, so this is how it gets caught.
 - the questions it could not answer from what it was given, leaving out anything the provided sources answer, and for each one whether it must be answered before the first change.
 
 A question blocks starting when the executor cannot make the first change safely within the agreement without the answer. Reading the code and running the existing checks is almost always safe, so judge by the first change, not by the first step. A fact the executor can find out while working is not a reason to hold the handoff.

@@ -29,6 +29,8 @@ Alignment is enough when these are shared, counting what the request already mad
 4. the decisions left to the agent;
 5. the findings that would bring the work back for alignment.
 
+The list tells you when to stop asking. Do not turn it into sections of your reply, and leave out the items the open question would change.
+
 Do not work through every design branch. Reversible implementation choices and questions that doing the work will answer stay with the agent.
 
 If the user asked for the work to be carried out and nothing material is open, carry it out through its checks. If they asked to discuss or review, finish with the recommendation. An open decision blocks only the work that depends on it; work the user defers goes in the project's tracker or backlog, or is named in the reply when the project has neither.
