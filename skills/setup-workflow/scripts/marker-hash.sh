@@ -1,6 +1,4 @@
 #!/usr/bin/env bash
-# P-0023
-#
 # Compute, verify, and stamp the integrity hash of an agent-workflow-protocol
 # marker block. The update mode of setup-workflow compares the recorded hash
 # against the block's real content to detect hand edits before re-rendering.
@@ -10,8 +8,7 @@
 #   marker-hash.sh check   <file> [marker-name]   # 0 = intact, 1 = unsafe, 2 = absent, 3 = malformed
 #   marker-hash.sh stamp   <file> [marker-name]   # rewrite the hash line in place
 #
-# marker-name defaults to `agent-workflow-protocol`; pass
-# `agent-workflow-protocol-global` for the global routing block.
+# marker-name defaults to `agent-workflow-protocol`.
 #
 # The hashed content is every line strictly between the start and end markers,
 # excluding the hash line itself. Portable to bash 3.2 (macOS). No jq.
@@ -23,7 +20,7 @@ FILE="${2:-}"
 MARKER="${3:-agent-workflow-protocol}"
 
 usage() {
-  sed -n '4,16p' "$0" | sed 's/^# \{0,1\}//'
+  sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'
   exit 64
 }
 
@@ -132,7 +129,11 @@ case "$CMD" in
 
   stamp)
     ACTUAL="$(actual_hash)"
-    TMP="$FILE.marker-hash.tmp"
+    # Stamp the real file when FILE is a symlink, through a unique sibling file.
+    if [ -L "$FILE" ]; then
+      FILE="$(cd "$(dirname "$FILE")" && cd "$(dirname "$(readlink "$FILE")")" && pwd)/$(basename "$(readlink "$FILE")")"
+    fi
+    TMP="$(mktemp "$(dirname "$FILE")/.marker-hash.XXXXXX")" || exit 1
     S="$(start_line)"; E="$(end_line)"
     if sed -n "$((S + 1)),$((E - 1))p" "$FILE" | grep -qF "$HASH_PREFIX"; then
       sed "${S},${E}s|^${HASH_PREFIX}.*|${HASH_PREFIX} ${ACTUAL} -->|" "$FILE" > "$TMP"

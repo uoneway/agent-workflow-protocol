@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Publish confirmed skills to dotfiles, then install them for Claude Code and Codex.
-# agent-workflow-protocol is the source of truth; dotfiles/config is the deployment snapshot.
+# Publish the confirmed skills into the dotfiles config repository.
+# This repository is the source of truth; dotfiles/config holds a deployment
+# snapshot. Linking the snapshot into each tool is dotfiles' job: run
+# `dotfiles apply` afterwards.
 
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 CONFIG_DIR="${DOTFILES_CONFIG_DIR:-$HOME/dotfiles/config}"
-PUBLISH_ONLY=0
-MODE="--unified"
 
 usage() {
   cat <<'EOF'
@@ -15,9 +15,7 @@ Usage: scripts/link-skills.sh [options]
 
 Options:
   --config-dir PATH  dotfiles config repository (default: ~/dotfiles/config)
-  --publish-only     publish without installing or verifying local tool links
-  --unified          use the shared global instruction file (default)
-  --separate         use tool-specific global instruction files
+  --publish-only     accepted for compatibility; publishing is all this script does
   -h, --help         show this help
 EOF
 }
@@ -30,11 +28,6 @@ while [ "$#" -gt 0 ]; do
       shift 2
       ;;
     --publish-only)
-      PUBLISH_ONLY=1
-      shift
-      ;;
-    --unified|--separate)
-      MODE="$1"
       shift
       ;;
     -h|--help)
@@ -61,31 +54,16 @@ command -v rsync >/dev/null 2>&1 || {
 }
 
 CONFIG_DIR="$(cd "$CONFIG_DIR" && pwd)"
-DOTFILES_ROOT="$(cd "$CONFIG_DIR/.." && pwd)"
 DEST_ROOT="$CONFIG_DIR/ai/skills"
 MANIFEST="$DEST_ROOT/.agent-workflow-protocol-managed"
-# Manifest written before the repository rename (P-0027). Read once, then removed.
-LEGACY_MANIFEST="$DEST_ROOT/.link-workflow-managed"
-if [ ! -f "$MANIFEST" ] && [ -f "$LEGACY_MANIFEST" ]; then
-  READ_MANIFEST="$LEGACY_MANIFEST"
-else
-  READ_MANIFEST="$MANIFEST"
-fi
-SETUP_SCRIPTS="$DOTFILES_ROOT/.claude/skills/setup/scripts"
+READ_MANIFEST="$MANIFEST"
+CHECKER="$DEST_ROOT/skill-writer/scripts/check_skill.py"
 
-if [ "$PUBLISH_ONLY" -eq 0 ]; then
-  for required in link-tool.sh verify.sh; do
-    [ -f "$SETUP_SCRIPTS/$required" ] || {
-      echo "error: dotfiles setup script not found: $SETUP_SCRIPTS/$required" >&2
-      echo "use --publish-only when the dotfiles framework is unavailable" >&2
-      exit 1
-    }
-  done
-fi
-
+# A skill name becomes a directory that this script may delete, so accept only
+# the skill-name syntax: lowercase letters, digits, and single hyphens.
 is_valid_name() {
   case "$1" in
-    ''|*[!A-Za-z0-9._-]*) return 1 ;;
+    ''|-*|*-|*--*|*[!a-z0-9-]*) return 1 ;;
     *) return 0 ;;
   esac
 }
@@ -118,6 +96,18 @@ done
   echo "error: no confirmed skills found under $REPO/skills" >&2
   exit 1
 }
+
+# Check the staged skills with the destination's skill checker before anything
+# in the destination changes.
+if [ -f "$CHECKER" ] && command -v python3 >/dev/null 2>&1; then
+  while IFS= read -r skill_name; do
+    python3 "$CHECKER" "$STAGE/$skill_name" >/dev/null || {
+      echo "error: skill check failed for $skill_name; nothing was published" >&2
+      python3 "$CHECKER" "$STAGE/$skill_name" >&2 || true
+      exit 1
+    }
+  done < "$NEW_MANIFEST"
+fi
 
 # Validate every collision and stale managed entry before changing the destination.
 while IFS= read -r skill_name; do
@@ -173,31 +163,5 @@ if [ -f "$READ_MANIFEST" ]; then
 fi
 
 mv "$NEW_MANIFEST" "$MANIFEST"
-[ "$READ_MANIFEST" = "$MANIFEST" ] || rm -f "$LEGACY_MANIFEST"
 echo "managed skill list -> $MANIFEST"
-
-if [ "$PUBLISH_ONLY" -eq 1 ]; then
-  echo "publish complete (local installation skipped)"
-  exit 0
-fi
-
-bash "$SETUP_SCRIPTS/link-tool.sh" claude "$MODE"
-bash "$SETUP_SCRIPTS/link-tool.sh" codex "$MODE"
-
-# Remove links created by the former direct-link implementation. Third-party
-# skills and any links not pointing into this repository are left untouched.
-if [ -d "$HOME/.agents/skills" ]; then
-  for legacy_link in "$HOME/.agents/skills"/*; do
-    [ -L "$legacy_link" ] || continue
-    legacy_target="$(readlink "$legacy_link")"
-    case "$legacy_target" in
-      "$REPO/skills/"*)
-        rm "$legacy_link"
-        echo "removed legacy direct link: $legacy_link"
-        ;;
-    esac
-  done
-fi
-
-bash "$SETUP_SCRIPTS/verify.sh" "$MODE" --tools claude,codex
-echo "publish and local installation complete"
+echo "publish complete; run 'dotfiles apply' to link the snapshot into each tool"

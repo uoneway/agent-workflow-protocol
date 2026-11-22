@@ -4,7 +4,7 @@ set -euo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 SKILL="$REPO/skills/setup-workflow"
 HASH="$SKILL/scripts/marker-hash.sh"
-DETECT="$SKILL/scripts/detect-repo-state.sh"
+BLOCK="$SKILL/scripts/managed-block.sh"
 PROTOCOL_STAMP="$(tr -d '[:space:]' < "$SKILL/PROTOCOL_STAMP")"
 TMP_ROOT="$(mktemp -d "${TMPDIR:-/tmp}/setup-workflow-test.XXXXXX")"
 trap 'rm -rf "$TMP_ROOT"' EXIT
@@ -22,99 +22,118 @@ expect_status() {
   [ "$actual" -eq "$expected" ] || fail "expected status $expected, got $actual: $*"
 }
 
-render_block() {
-  local template="$1" stamp="$2" output="$3" marker="${4:-agent-workflow-protocol}"
-  sed "s/{{PROTOCOL_STAMP}}/$stamp/g" "$template" > "$output"
-  "$HASH" stamp "$output" "$marker" >/dev/null
+state_of() {
+  bash "$BLOCK" status "$1" | sed -n 's/^block=//p'
 }
 
-# New repository imprint: render, stamp, preserve surrounding project text.
+# Capture first: grep -q closes the pipe early, which would fail the writer under pipefail.
+status_has() {
+  local out
+  out="$(bash "$BLOCK" status "$1")"
+  printf '%s\n' "$out" | grep -Fqx "$2"
+}
+
+# New repository: the installer appends the block and keeps the project's text.
 GREEN="$TMP_ROOT/green"
 mkdir -p "$GREEN"
 printf '%s\n' '# Project rules' '' '- keep this' > "$GREEN/AGENTS.md"
-render_block "$SKILL/templates/agents-block.md" "$PROTOCOL_STAMP" "$GREEN/block.md"
-printf '\n' >> "$GREEN/AGENTS.md"
-sed -n '1,$p' "$GREEN/block.md" >> "$GREEN/AGENTS.md"
-printf '%s\n' '' '<!-- project-tail -->' >> "$GREEN/AGENTS.md"
-"$HASH" check "$GREEN/AGENTS.md" >/dev/null
-grep -Fqx -- '- keep this' "$GREEN/AGENTS.md" || fail "project prelude was not preserved"
-grep -Fqx '<!-- project-tail -->' "$GREEN/AGENTS.md" || fail "project tail was not preserved"
+cp "$GREEN/AGENTS.md" "$TMP_ROOT/green.before"
+[ "$(state_of "$GREEN")" = absent ] || fail "fresh repository not reported absent"
+bash "$BLOCK" apply "$GREEN" >/dev/null
+[ "$(state_of "$GREEN")" = current ] || fail "applied block not reported current"
+bash "$HASH" check "$GREEN/AGENTS.md" >/dev/null
+head -n 3 "$GREEN/AGENTS.md" | cmp -s - "$TMP_ROOT/green.before" || fail "project text before the block changed"
+grep -Fq "<!-- agent-workflow-protocol $PROTOCOL_STAMP start -->" "$GREEN/AGENTS.md" || fail "stamp not rendered"
 
-# Current, stale-but-intact, hand-modified, missing, and duplicate marker cases.
-STALE="$TMP_ROOT/stale.md"
-render_block "$SKILL/templates/agents-block.md" P-0025 "$STALE"
-"$HASH" check "$STALE" >/dev/null
-sed 's/Orient → Align/Orient -> Align/' "$STALE" > "$TMP_ROOT/modified.md"
-expect_status 1 "$HASH" check "$TMP_ROOT/modified.md"
-printf '%s\n' '# no marker' > "$TMP_ROOT/absent.md"
-expect_status 2 "$HASH" check "$TMP_ROOT/absent.md"
-sed -n '1,$p' "$STALE" > "$TMP_ROOT/duplicate.md"
-sed -n '1,$p' "$STALE" >> "$TMP_ROOT/duplicate.md"
-expect_status 3 "$HASH" check "$TMP_ROOT/duplicate.md"
+# Applying again changes nothing.
+cp "$GREEN/AGENTS.md" "$TMP_ROOT/green.once"
+bash "$BLOCK" apply "$GREEN" >/dev/null
+cmp -s "$GREEN/AGENTS.md" "$TMP_ROOT/green.once" || fail "second apply was not idempotent"
 
-# Global blocks use an independent marker name and hash.
-render_block "$SKILL/templates/global-routing.md" "$PROTOCOL_STAMP" "$TMP_ROOT/global.md" agent-workflow-protocol-global
-"$HASH" check "$TMP_ROOT/global.md" agent-workflow-protocol-global >/dev/null
+# A repository without AGENTS.md gets one that holds only the block.
+EMPTY="$TMP_ROOT/empty"
+mkdir -p "$EMPTY"
+bash "$BLOCK" apply "$EMPTY" >/dev/null
+[ "$(state_of "$EMPTY")" = current ] || fail "block not created in a new AGENTS.md"
 
-# Brownfield detection reports structural facts and remembers machine placement.
-BROWN="$TMP_ROOT/brown"
-MACHINE="$TMP_ROOT/machine"
-mkdir -p "$BROWN/docs" "$MACHINE/config/agent-workflow-protocol" "$MACHINE/home/.codex"
-git init -q "$BROWN"
-cp "$GREEN/AGENTS.md" "$BROWN/AGENTS.md"
-printf '%s\n' '@AGENTS.md' > "$BROWN/CLAUDE.md"
-printf '%s\n' '# Product direction' > "$BROWN/VISION.md"
-printf '%s\n' '# Existing design' > "$BROWN/docs/design.md"
-printf '%s\n' '{"placement":"local-only"}' > "$MACHINE/config/agent-workflow-protocol/setup-state.json"
-HOME="$MACHINE/home" XDG_CONFIG_HOME="$MACHINE/config" "$DETECT" "$BROWN" > "$TMP_ROOT/state.json"
-python3 - "$TMP_ROOT/state.json" "$PROTOCOL_STAMP" <<'PY'
-import json
-import sys
+# An intact older block is replaced; text before and after it survives byte for byte.
+STALE="$TMP_ROOT/stale"
+mkdir -p "$STALE"
+{
+  printf '%s\n' '# Rules' '' 'before'
+  printf '%s\n' '<!-- agent-workflow-protocol P-0025 start -->' '## Agent Workflow' '' '- an older rule' '<!-- agent-workflow-protocol end -->'
+  printf '%s\n' '' 'after the block'
+} > "$STALE/AGENTS.md"
+bash "$HASH" stamp "$STALE/AGENTS.md" >/dev/null
+[ "$(state_of "$STALE")" = stale ] || fail "intact older block not reported stale"
+status_has "$STALE" 'installed_stamp=P-0025' || fail "installed stamp not reported"
+bash "$BLOCK" apply "$STALE" >/dev/null
+[ "$(state_of "$STALE")" = current ] || fail "stale block was not updated"
+head -n 3 "$STALE/AGENTS.md" | cmp -s - <(printf '%s\n' '# Rules' '' 'before') || fail "text before the block changed"
+tail -n 2 "$STALE/AGENTS.md" | cmp -s - <(printf '%s\n' '' 'after the block') || fail "text after the block changed"
+grep -Fq 'an older rule' "$STALE/AGENTS.md" && fail "old block content survived the update"
 
-with open(sys.argv[1], encoding="utf-8") as source:
-    state = json.load(source)
+# A hand-edited block is reported and left alone.
+MOD="$TMP_ROOT/modified"
+mkdir -p "$MOD"
+sed 's/When resuming work/When resuming any work/' "$GREEN/AGENTS.md" > "$MOD/AGENTS.md"
+cp "$MOD/AGENTS.md" "$TMP_ROOT/modified.before"
+[ "$(state_of "$MOD")" = modified ] || fail "edited block not reported modified"
+expect_status 1 bash "$BLOCK" apply "$MOD"
+cmp -s "$MOD/AGENTS.md" "$TMP_ROOT/modified.before" || fail "refused apply still wrote the file"
 
-assert state["has_git"] is True
-assert state["already_setup"] is True
-assert state["marker_start_count"] == 1
-assert state["marker_end_count"] == 1
-assert state["protocol_stamp"] == sys.argv[2]
-assert state["claude_md"] == "pointer"
-assert "VISION.md" in state["doc_candidates"]
-assert "design.md" in state["docs_dir"]
-assert state["machine_routing_asked"] is True
-assert state["machine_routing_choice"] == "local-only"
-assert state["tool_hint"] == ["codex"]
-PY
+# Duplicate markers are malformed and left alone.
+DUP="$TMP_ROOT/duplicate"
+mkdir -p "$DUP"
+cat "$GREEN/AGENTS.md" "$GREEN/AGENTS.md" > "$DUP/AGENTS.md"
+[ "$(state_of "$DUP")" = malformed ] || fail "duplicate markers not reported malformed"
+expect_status 1 bash "$BLOCK" apply "$DUP"
 
-# The independently published stamp stays aligned with the authoritative history.
-LATEST_PROTOCOL_STAMP="$(sed -n 's/^| \(P-[0-9][0-9][0-9][0-9]\) |.*/\1/p' "$REPO/AGENT_WORKFLOW_PROTOCOL.md" | tail -1)"
-[ "$PROTOCOL_STAMP" = "$LATEST_PROTOCOL_STAMP" ] \
-  || fail "bundled protocol stamp $PROTOCOL_STAMP does not match history $LATEST_PROTOCOL_STAMP"
+# A symlinked AGENTS.md stays a symlink; the real file receives the block.
+LINKED="$TMP_ROOT/linked"
+mkdir -p "$LINKED/real"
+printf '%s\n' '# Shared rules' > "$LINKED/real/AGENTS.md"
+ln -s real/AGENTS.md "$LINKED/AGENTS.md"
+bash "$BLOCK" apply "$LINKED" >/dev/null
+[ -L "$LINKED/AGENTS.md" ] || fail "apply replaced a symlinked AGENTS.md"
+bash "$HASH" check "$LINKED/real/AGENTS.md" >/dev/null || fail "block missing from the symlink target"
 
-# Publishing discovers the confirmed skill and includes its runtime resources.
+# CLAUDE.md is classified so the skill can warn about a competing instruction file.
+status_has "$GREEN" 'claude_md=missing' || fail "missing CLAUDE.md not reported"
+printf '%s\n' '@AGENTS.md' > "$GREEN/CLAUDE.md"
+status_has "$GREEN" 'claude_md=pointer' || fail "pointer CLAUDE.md not reported"
+printf '%s\n' '# Other rules' 'do things' > "$GREEN/CLAUDE.md"
+status_has "$GREEN" 'claude_md=exists' || fail "substantive CLAUDE.md not reported"
+
+# The bundled stamp names a decision that exists in the decision record.
+grep -Eq "^#+ $PROTOCOL_STAMP( |$)" "$REPO/docs/decisions.md" \
+  || fail "bundled stamp $PROTOCOL_STAMP has no entry in docs/decisions.md"
+
+# This repository's own AGENTS.md carries the current block.
+[ "$(state_of "$REPO")" = current ] || fail "this repository's AGENTS.md block is not current"
+
+# Publishing copies every confirmed skill with its resources and nothing else.
 PUBLISH_CONFIG="$TMP_ROOT/publish/config"
 mkdir -p "$PUBLISH_CONFIG/ai/skills"
-"$REPO/scripts/link-skills.sh" --config-dir "$PUBLISH_CONFIG" --publish-only >/dev/null
-[ -f "$PUBLISH_CONFIG/ai/skills/setup-workflow/SKILL.md" ] || fail "published skill is missing SKILL.md"
-[ -f "$PUBLISH_CONFIG/ai/skills/setup-workflow/agents/openai.yaml" ] || fail "published skill is missing UI metadata"
-[ -f "$PUBLISH_CONFIG/ai/skills/setup-workflow/PROTOCOL_STAMP" ] || fail "published skill is missing protocol stamp"
-[ ! -e "$PUBLISH_CONFIG/ai/skills/setup-workflow/DRAFT.md" ] || fail "draft leaked into published skill"
-[ "$(wc -l < "$PUBLISH_CONFIG/ai/skills/.agent-workflow-protocol-managed" | tr -d ' ')" -eq 5 ] \
-  || fail "managed manifest does not contain five published skills"
+bash "$REPO/scripts/link-skills.sh" --config-dir "$PUBLISH_CONFIG" >/dev/null
+EXPECTED="$(for f in "$REPO"/skills/*/SKILL.md; do basename "$(dirname "$f")"; done | sort)"
+[ "$(sort "$PUBLISH_CONFIG/ai/skills/.agent-workflow-protocol-managed")" = "$EXPECTED" ] \
+  || fail "managed manifest does not list exactly the confirmed skills"
+for name in $EXPECTED; do
+  diff -qr "$REPO/skills/$name" "$PUBLISH_CONFIG/ai/skills/$name" >/dev/null || fail "published $name differs from source"
+done
 [ ! -e "$PUBLISH_CONFIG/ai/skills/upstream-scout" ] || fail "repository-local skill was published"
 
-# A manifest written before the P-0027 rename is adopted once: retired skills are removed
-# and differing managed copies are replaced instead of being treated as unmanaged.
-LEGACY_CONFIG="$TMP_ROOT/legacy/config"
-mkdir -p "$LEGACY_CONFIG/ai/skills/kickoff" "$LEGACY_CONFIG/ai/skills/align"
-echo stale > "$LEGACY_CONFIG/ai/skills/kickoff/SKILL.md"
-echo stale > "$LEGACY_CONFIG/ai/skills/align/SKILL.md"
-printf 'align\nkickoff\n' > "$LEGACY_CONFIG/ai/skills/.link-workflow-managed"
-"$REPO/scripts/link-skills.sh" --config-dir "$LEGACY_CONFIG" --publish-only >/dev/null \
-  || fail "legacy manifest was not adopted"
-[ ! -e "$LEGACY_CONFIG/ai/skills/kickoff" ] || fail "retired skill from legacy manifest was kept"
-diff -qr "$REPO/skills/align" "$LEGACY_CONFIG/ai/skills/align" >/dev/null || fail "legacy managed skill was not replaced"
-[ ! -e "$LEGACY_CONFIG/ai/skills/.link-workflow-managed" ] || fail "legacy manifest was not removed"
+# A retired managed skill is removed; an unmanaged skill with the same name is not overwritten.
+mkdir -p "$PUBLISH_CONFIG/ai/skills/retired-skill"
+echo old > "$PUBLISH_CONFIG/ai/skills/retired-skill/SKILL.md"
+echo retired-skill >> "$PUBLISH_CONFIG/ai/skills/.agent-workflow-protocol-managed"
+bash "$REPO/scripts/link-skills.sh" --config-dir "$PUBLISH_CONFIG" >/dev/null
+[ ! -e "$PUBLISH_CONFIG/ai/skills/retired-skill" ] || fail "retired managed skill was kept"
+CLASH="$TMP_ROOT/clash/config"
+mkdir -p "$CLASH/ai/skills/align"
+echo mine > "$CLASH/ai/skills/align/SKILL.md"
+expect_status 1 bash "$REPO/scripts/link-skills.sh" --config-dir "$CLASH"
+grep -Fqx mine "$CLASH/ai/skills/align/SKILL.md" || fail "unmanaged skill was overwritten"
 
 echo "setup-workflow tests: PASS"

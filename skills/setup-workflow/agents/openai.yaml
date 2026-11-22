@@ -1,4 +1,4 @@
 interface:
   display_name: "Setup Workflow"
-  short_description: "Apply or update the workflow without overwriting project truth"
-  default_prompt: "Use $setup-workflow to apply the Agent Workflow Protocol to this repository."
+  short_description: "Install or update the repository's managed AGENTS.md block"
+  default_prompt: "Use $setup-workflow to install or update the Agent Workflow Protocol block in this repository."

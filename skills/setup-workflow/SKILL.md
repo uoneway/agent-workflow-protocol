@@ -1,33 +1,29 @@
 ---
 name: setup-workflow
-description: Install or update the Agent Workflow Protocol in a repository when the user requests setup or migration.
+description: Install or update the managed Agent Workflow Protocol block in a repository's AGENTS.md when the user asks to adopt, set up, or migrate the protocol.
 ---
 
 # Setup Workflow
 
-Leave a repository with the smallest durable imprint needed to use the Agent Workflow Protocol. Preserve existing instructions and documents; do not copy the full protocol or create descriptions of state that can be reconstructed from code, git, worktrees, issues, or sessions.
+Leave the repository with one managed block in `AGENTS.md` and nothing else. The block holds the choices a project makes by adopting the protocol; skills and machine-wide instructions are installed by whatever manages the machine, not by this skill.
 
-Run [`scripts/detect-repo-state.sh`](scripts/detect-repo-state.sh) against the repository root before proposing changes. Treat its JSON as observed routing data, not as a semantic classification of the repository's documents. Inspect candidate documents only far enough to identify unique product intent, boundaries, expensive decisions, external evidence, and competing sources of authority.
+`<skill-dir>` is the directory that contains this SKILL.md; run the scripts by that path from the user's working directory.
 
-## Select the relevant path
+## Check, then apply
 
-Read the bundled [`PROTOCOL_STAMP`](PROTOCOL_STAMP). It is the applicable version even when the protocol source repository is unavailable. Use [`scripts/marker-hash.sh`](scripts/marker-hash.sh) `check` for existing markers before treating any imprint as current.
+Run `bash <skill-dir>/scripts/managed-block.sh status <repo-root>` and act on `block=`:
 
-- No local imprint: read [new imprint](references/new-imprint.md).
-- Intact local imprint with the same stamp: leave the managed block and project documents unchanged.
-- Intact local imprint with a different stamp: read [update imprint](references/update-imprint.md).
-- Duplicate, orphaned, reversed, unhashed, or modified markers: show the relevant difference and ask how to recover the managed region. Do not choose a copy or overwrite it. Continue only work independent of that recovery choice.
+- `absent`: run `bash <skill-dir>/scripts/managed-block.sh apply <repo-root>`. It appends the block and creates `AGENTS.md` if there is none.
+- `current`: nothing to do. Say so.
+- `stale`: an older block that nobody edited. Before applying, read the entries in the protocol repository's `docs/decisions.md` between `installed_stamp` and `bundled_stamp` (a local checkout if there is one, otherwise the source link in the block) and tell the user what changes for this repository. Then run `apply`. If the history cannot be read, say the migration impact is unverified and apply only when the user already accepted that or agrees now.
+- `modified` or `malformed`: someone edited the block, or its markers are duplicated or broken. Show the difference between the installed block and the bundled one and ask which content to keep. `apply` refuses to write in these states. Continue only with work that does not depend on the answer.
 
-For an undecided machine placement, an existing `global` choice, or an explicit routing reconfiguration request, read [machine routing](references/machine-routing.md). A valid saved `local-only` choice needs no machine changes.
+A request to set up or update the protocol authorizes writing the managed block. It does not authorize moving, rewriting, or deleting the repository's other documents; do that only when the user asks for a migration and names what it covers. Treat leftovers from earlier protocol versions (`PROJECT_STATE`, kickoff or promote notes) as candidates to mention, not as files to delete.
 
-## Ownership and scope
+## CLAUDE.md
 
-A setup or update request authorizes the relevant local managed block within that request's scope. Reuse existing agreement; ask only about unresolved choices or additional scope. Preserve bytes outside managed markers. Moving unique truth or deleting existing documents requires explicit authorization covering those targets. A repository setup request alone does not authorize machine-wide routing changes.
+Claude Code and Codex read `AGENTS.md` directly, so do not create `CLAUDE.md`. When `claude_md=exists`, the repository has a `CLAUDE.md` with its own content and Claude Code will not read `AGENTS.md`: tell the user, and let them choose between replacing it with a one-line `@AGENTS.md` pointer and keeping their layout. Never replace it yourself. `claude_md=pointer` needs nothing.
 
-Do not create `ARCHITECTURE.md`, `GLOSSARY.md`, decision records, research notes, workstreams, or other placeholders during setup. Those belong to the work that first proves they are needed.
+## Report
 
-A repository-local marker takes precedence over global routing. The absence of setup never blocks direct use of `orient`, `align`, `workflow-research`, or `cold-read`.
-
-## Verify and report
-
-Run `marker-hash.sh check` for every block written or updated. Confirm by direct inspection that each start/end marker occurs exactly once, links resolve, required content is non-empty, and bytes outside managed regions were preserved. Report what was imprinted, why each optional document or global change was or was not made, any migration candidates left untouched, and the verification evidence.
+Say what state the block was in, what was written, the stamp now installed, and what the script printed. Mention migration candidates you left untouched.
