@@ -15,7 +15,7 @@ Send each unknown to the source that can answer it:
 - outside facts: research them, after narrowing the question with what the repository shows;
 - questions that need to be seen or tried: build a prototype.
 
-Learn why the user wants the outcome when the reason is not already clear. With the reason you can make the unstated choices the way they would.
+When the reason for the outcome is unclear and knowing it would change a choice you have to make, find it out. With the reason you can make the unstated choices the way the user would. A fully specified request needs no such question.
 
 When the direction is open, show the materially different approaches with their trade-offs and recommend one. Ask about the decisions that could change the outcome or its boundaries, together when seeing them side by side helps the user compare, each with your recommendation and worded so that agreeing takes one word. Say when an answer depends on something still unsettled.
 
@@ -31,6 +31,6 @@ Alignment is enough when these are shared, counting what the request already mad
 
 Do not work through every design branch. Reversible implementation choices and questions that doing the work will answer stay with the agent.
 
-If the user asked for the work to be carried out and nothing material is open, carry it out through its checks. If they asked to discuss or review, finish with the recommendation. An open decision blocks only the work that depends on it; work the user defers goes in the project's one backlog source.
+If the user asked for the work to be carried out and nothing material is open, carry it out through its checks. If they asked to discuss or review, finish with the recommendation. An open decision blocks only the work that depends on it; work the user defers goes in the project's tracker or backlog, or is named in the reply when the project has neither.
 
 Keep the agreement in the conversation when the same context will act on it. At a handoff, add to the existing issue only the intent, boundaries, and acceptance evidence the next executor would otherwise lack, with the commit the agreement was written at; create a separate short document only when no issue can carry them. Leave out file lists, progress, commands, and anything git or the code already shows. The user can call `cold-read` for an independent audit of a handoff.
