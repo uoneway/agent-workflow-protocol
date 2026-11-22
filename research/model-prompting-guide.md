@@ -1,6 +1,6 @@
 # 모델별 프롬프팅 가이드 — Claude 5 세대 · GPT-5.6 세대
 
-작성: 2026-07-24. 공식 문서 조사 기반 종합. 원문 스냅샷은 [`references/prompting/`](evidence/model-prompting-guide/)에 verbatim 보존 — 세부 지침이 필요하면 스냅샷을 읽는 것이 우선이고, 이 문서는 "어떤 모델에 어떤 태도로 프롬프팅할지"의 지도다.
+작성: 2026-07-24. **이 문서는 그 시점의 Claude 5·GPT-5.6 비교 기록이다. 지금 스킬과 지침을 쓸 때의 기준은 현재 공식 문서와 `upstream-sources.md`의 골든 문서 절이다.** 공식 문서 조사 기반 종합. 원문 스냅샷은 [`references/prompting/`](evidence/model-prompting-guide/)에 verbatim 보존 — 세부 지침이 필요하면 스냅샷을 읽는 것이 우선이고, 이 문서는 "어떤 모델에 어떤 태도로 프롬프팅할지"의 지도다.
 
 ## TL;DR — 두 진영이 수렴한 방향
 
