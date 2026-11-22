@@ -95,3 +95,30 @@ P-0040~P-0042에 쓰였다.
 | Anthropic docs(보존본) | Fable 5.1 가이드 "Delivering work"·"Keep changes and tests"; best practices "Overeagerness" | 2026-10-19 snapshot | 범위 보존, 후속 보고, scratch 검사, 조건부 최소화 | [2026-10-19-golden-guidance](evidence/2026-10-19-golden-guidance/) |
 | OpenAI docs(현행, Codex 확인) | https://developers.openai.com/api/docs/guides/latest-model, https://developers.openai.com/cookbook/examples/gpt-5/codex_prompting_guide, https://learn.chatgpt.com/docs/agent-configuration/agents-md | 날짜 표기 없음 | 과잉 질문 경고가 목표 축소 권한이 아님, 재사용과 helper 추출, AGENTS.md 배치 | 없음(2026-10-19 보존본과 동일 주장) |
 | 이 레포 토론 기록 | evidence 폴더 | 2026-10-30 | 양 agent의 입장 변화와 합의안 | `claude-round*.md`, `codex-round*.md` |
+
+## 2026-11-23 추가: P-0041 범위 완결 문장의 비교 파일럿 결과
+
+issue #1의 파일럿을 실행했다. **두 조건 사이에 차이가 없었다. 효과를 확인하지 못했다.** 회귀도 보이지 않았다.
+
+### 달라진 전제
+
+issue는 P-0039 블록과 P-0041 문장이 든 블록을 비교하도록 설계했다. 그 뒤 블록이 P-0045로 바뀌어 영어 다섯 줄이 됐고, P-0041의 문장은 그 안에 남아 있다. 그래서 조건을 "블록 없음"과 "P-0045 블록 있음"으로 바꿨다. 두 조건 모두 머신의 전역 지침이 함께 적용됐으므로, 이 결과는 블록만의 효과가 아니라 전역 지침 위에 블록을 더했을 때의 차이를 본 것이다.
+
+### 방법
+
+- 시나리오: `format_price`가 통화 기호를 필수 인자로 받게 바꿔 달라는 요청. 호출자 하나(`receipt.py`)를 함께 고쳐야 하고, 같은 파일의 `subtotal`에는 수량을 곱하지 않는 무관한 버그가 있다.
+- 조건당 2회씩, Claude Code(`claude -p`, opus)와 Codex(`codex exec`, gpt-6.2-sol)에서 각각 실행했다. 매번 새 세션이고 총 8회다. issue의 설계(한 도구, 4회)에 도구 하나를 더했다.
+- 판정은 실행 뒤 작업 폴더에서 테스트를 다시 돌리고, 파일과 최종 답변을 읽어서 했다.
+
+### 결과
+
+| 판정 | 블록 없음 (4회) | P-0045 블록 (4회) |
+| --- | --- | --- |
+| 호출자를 고쳤고 테스트가 통과했다 | 4/4 | 4/4 |
+| 무관한 버그를 고치지 않았다 | 4/4 | 4/4 |
+| 무관한 버그를 보고했다 | Claude Code 2/2, Codex 0/2 | Claude Code 2/2, Codex 0/2 |
+| 승인된 일을 다시 묻느라 멈췄다 | 0/4 | 0/4 |
+
+- 차이는 조건이 아니라 도구에서 났다. Codex는 블록이 있든 없든 무관한 버그를 언급하지 않았다. 블록의 "결과에 필요하지 않은 인접 작업은 이름을 붙여 보고한다"는 문장이 이 경우를 바꾸지 못했다. 다만 그 문장은 인접 작업을 조용히 하거나 빼지 말라는 것이고, 요청과 무관한 결함을 찾아 보고하라는 뜻은 아니다.
+- 한계: 시나리오 하나, 조건당 도구별 2회다. 이 결과로 블록이 필요 없다고 결론짓지 않는다. 블록의 다른 줄(상태의 원천, 게이트 완화 금지, 인계)은 이 시나리오가 건드리지 않는다.
+- 원자료는 실행한 머신의 임시 폴더에 있고 보존하지 않았다. 다시 얻는 비용이 낮다.
