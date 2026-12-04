@@ -4,7 +4,7 @@ This repository holds `AGENT_WORKFLOW_PROTOCOL.md` (the authority document, Kore
 
 ## Rules
 
-- Change the protocol document, the skills, or the installed block only for a change the user has decided in a review, or has asked you to implement. While working on something else, do not rewrite protocol policy; add one line to `protocol-friction-log.md` and return to the task.
+- Change the protocol document, the skills, or the installed block only for a change the user has decided in a review, or has asked you to implement. While working on something else, do not rewrite protocol policy; name the problem to the user and return to the task.
 - Record every decided change in `docs/decisions.md` with a new `P-NNNN` entry: the decision, the reason, and the alternatives rejected. Record rejected proposals too, so they are not reopened without new grounds. When a decision replaces an earlier one, name the earlier ID and the premise that changed.
 - Anthropic's and OpenAI's official prompting guidance comes first. Compare a proposed change with it before adopting anything from another upstream; the sources and the points to compare are in `upstream-sources.md`.
 - Take ideas from upstream skills and posts, never their text. When original evidence is kept, record its source, date, and what may be redistributed, and keep it outside the default reading path (`research/evidence/`).

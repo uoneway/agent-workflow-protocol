@@ -10,7 +10,6 @@ AI agent와 함께 개발할 때 사람이 방향과 경계를 결정하고, age
 | 결정, 이유, 기각한 대안 | [docs/decisions.md](./docs/decisions.md) | 같은 논의를 다시 하기 전에 확인하려는 사람 |
 | 배포 스킬 다섯 개 | [skills/](./skills/) | 작업 중인 agent |
 | 레포에 설치되는 블록 | [skills/setup-workflow/templates/agents-block.md](./skills/setup-workflow/templates/agents-block.md) | 이 프로토콜을 채택한 레포의 agent |
-| 운영 중 마찰 기록 | [protocol-friction-log.md](./protocol-friction-log.md) | 리뷰를 여는 사람 |
 | 외부 사례와 흡수 판단 | [upstream-sources.md](./upstream-sources.md) | 업스트림을 검토하는 사람과 `upstream-scout` |
 | 결정의 근거가 된 조사 | [research/](./research/) | 근거를 다시 보려는 사람. `evidence/`는 필요할 때만 엽니다 |
 
@@ -68,7 +67,7 @@ scripts/link-skills.sh
 
 ### 프로토콜 고치기
 
-1. 쓰다가 어색하거나 빠진 점을 발견하면 `마찰: …`로 남깁니다. agent는 [protocol-friction-log.md](./protocol-friction-log.md)에 한 줄만 적고 그 자리에서 고치지 않습니다.
+1. 쓰다가 어색하거나 빠진 점을 발견하면 agent는 그 자리에서 고치지 않고 사용자에게 알립니다.
 2. 리뷰에서 항목마다 결정합니다. 변경 제안은 먼저 Anthropic·OpenAI 공식 지침과 대조합니다. 다른 업스트림에서는 문구가 아니라 발상만 가져옵니다.
 3. 확정한 변경을 본문과 스킬에 반영하고, 결정·이유·기각한 대안을 [docs/decisions.md](./docs/decisions.md)에 남깁니다.
 4. `bash tests/setup-workflow.sh`를 돌리고 배포합니다.

@@ -112,4 +112,4 @@ agent는 합의된 범위에서 탐색, 구현, 검증, 필요한 기록과 정�
 
 ## 변경하는 법
 
-운영 중 마찰은 `protocol-friction-log.md`에 한 줄로 남기고 그 자리에서 고치지 않는다. 리뷰에서 확정한 변경만 이 문서와 스킬에 반영하고, 결정·이유·기각한 대안을 [`docs/decisions.md`](docs/decisions.md)에 `P-NNNN` ID로 남긴다. 레포에 설치되는 블록이 바뀌면 `skills/setup-workflow/PROTOCOL_STAMP`를 그 결정의 ID로 올린다.
+작업 중 발견한 프로토콜의 문제는 그 자리에서 고치지 않고 사용자에게 알린다. 리뷰에서 확정한 변경만 이 문서와 스킬에 반영하고, 결정·이유·기각한 대안을 [`docs/decisions.md`](docs/decisions.md)에 `P-NNNN` ID로 남긴다. 레포에 설치되는 블록이 바뀌면 `skills/setup-workflow/PROTOCOL_STAMP`를 그 결정의 ID로 올린다.
