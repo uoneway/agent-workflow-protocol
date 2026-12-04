@@ -173,7 +173,7 @@ Matt Pocock 스킬의 공식 설명과 변경 의도를 확인하는 1차 저자
 
 2026-07-24 공식 문서 비교에서 최신 모델은 이전 모델용 세부 절차를 그대로 유지할 때 품질이 떨어질 수 있고, 목표·이유·hard constraint·승인 경계·성공 조건을 명시한 뒤 구현 절차는 모델에 맡기는 방향으로 두 회사의 지침이 수렴한다고 판단했다. 이 결론을 `skills/README.md`의 저작 규율로 채택했다. reasoning depth는 프롬프트 문구가 아니라 runtime 설정으로 취급한다. [Anthropic prompt engineering](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview), [OpenAI reasoning best practices](https://developers.openai.com/api/docs/guides/reasoning-best-practices)
 
-당시 모델별 이름·가격·effort 권장표는 빠르게 낡지만, 그 결론을 만든 공식 문서의 정확한 표현은 이후 워크플로우 단순화를 재평가할 evidence다. P-0024에 따라 조사 synthesis와 참조 원문 목록을 장기 보존하고, 당시 snapshot은 기본 읽기 경로 밖의 evidence archive로 재분류한다. 다음 모델 세대에서는 과거 snapshot을 현재 사실로 갱신하지 않고 새 원천을 별도 시점의 evidence로 더한다.
+당시 모델별 이름·가격·effort 권장표는 빠르게 낡지만, 그 결론을 만든 공식 문서의 정확한 표현은 이후 워크플로우 단순화를 재평가할 evidence다. P-0024에 따라 조사 synthesis와 참조 원문 목록을 장기 보존하고, 당시 snapshot은 기본 읽기 경로 밖의 evidence archive로 재분류한다. (P-0051에서 그 synthesis와 snapshot을 지웠다. 같은 공식 문서의 2026-10-19 보존본이 대신하고, 옛 판은 git 이력에 있다.) 다음 모델 세대에서는 과거 snapshot을 현재 사실로 갱신하지 않고 새 원천을 별도 시점의 evidence로 더한다.
 
 2026-10-11에는 Claude Fable 5.1·Opus 5.5·Sonnet 5.5와 GPT-6 가이드를 확인했다. 결과 우선과 단독으로 읽히는 마지막 메시지, 검토 가능한 결과와 함께 하는 승인 요청을 P-0033에 반영했다. 내부 추론 재현 요청을 피하고 사용자 지시 우선 범위를 밝히는 저작 규율은 `skills/README.md`에 넣었다. 지시 민감도가 높아졌다는 이유만으로 AGENTS 블록을 줄이는 안은 같은 사례의 모델별 비교 전까지 보류했다.
 
