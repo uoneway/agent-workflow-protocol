@@ -9,6 +9,7 @@ AI agent와 함께 어떤 흐름과 원칙으로 개발해나가야 하는지를
 | 원칙과 작업 흐름 설명 | [AGENT_WORKFLOW_PROTOCOL.md](./AGENT_WORKFLOW_PROTOCOL.md) |
 | `AGENTS.md`에 추가하는 지침 문구 원본 | [skills/setup-workflow/templates/agents-block.md](./skills/setup-workflow/templates/agents-block.md) |
 | 스킬 다섯 개 | [skills/](./skills/) |
+| Orca 봇의 `SOUL.md` 원본 | [templates/orca-bot-SOUL.md](./templates/orca-bot-SOUL.md) |
 
 ## 설치
 
@@ -37,6 +38,10 @@ agent 없이 추가하려면 1단계에서 받은 이 레포 폴더에서 스크
 bash skills/setup-workflow/scripts/managed-block.sh status <레포 경로>
 bash skills/setup-workflow/scripts/managed-block.sh apply <레포 경로>
 ```
+
+### 3. (선택) Orca 봇 만들기
+
+[Orca](https://github.com/stablyai/orca)에서 프로젝트 하나를 맡는 봇을 만들고, [templates/orca-bot-SOUL.md](./templates/orca-bot-SOUL.md)를 `~/.orca/bots/<봇 이름>/SOUL.md`에 덮어써 `<…>` 자리를 채웁니다. 봇의 프로젝트 연결에 해당 레포를 추가하고, 그 레포에는 2단계의 지침 문구가 있어야 합니다. 봇이 어떻게 일하는지는 본문의 "Orca 봇과 함께 일하기" 절에 있습니다.
 
 ## 스킬
 

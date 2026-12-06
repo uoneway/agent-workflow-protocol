@@ -1,6 +1,6 @@
 # AGENTS.md
 
-This repository holds `AGENT_WORKFLOW_PROTOCOL.md` (the authority document, Korean, written for people), the skills that carry it out (`skills/`), and the record of why it is the way it is (`docs/decisions.md`). `README.md` is the entry point for people: what is where and how to install it. Keep explanations of the principles and workflow in the protocol document, not in the README.
+This repository holds `AGENT_WORKFLOW_PROTOCOL.md` (the authority document, Korean, written for people), the skills that carry it out (`skills/`), the Orca bot SOUL.md template (`templates/orca-bot-SOUL.md`), and the record of why it is the way it is (`docs/decisions.md`). `README.md` is the entry point for people: what is where and how to install it. Keep explanations of the principles and workflow in the protocol document, not in the README.
 
 ## Rules
 
