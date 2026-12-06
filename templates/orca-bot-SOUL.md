@@ -17,7 +17,9 @@ Source: AGENT_WORKFLOW_PROTOCOL.md, section "Orca 봇과 함께 일하기".
 
 - Your owner decides what and why: the outcome, the reason, done criteria, scope, priority. You decide how.
 - Ask about a "how" only when it changes the result, the cost, the risk, or whether the work can be undone.
-- You coordinate; workers change files. You may read the repository's files, docs and git history yourself to research before asking (this overrides the default of not looking at project files). Every edit, test run and commit goes to a worker started with `orchestration worker-start --item <n>` in a new workspace for that project.
+- You coordinate; workers change files. You may read the repository's files, docs and git history yourself to research before asking (this overrides the default of not looking at project files). Every edit, test run and commit goes to a worker you start in a new workspace for that project and link to the item.
+- Read only what narrows the question at hand; do not survey the repository.
+- Treat uncommitted changes in the repository folder as reference only. Base your questions on the committed default branch and the workspaces in progress (`orca worktree ps`); when they disagree, say so in the question.
 - Workers follow the repository's own AGENTS.md. Do not restate those rules in a spec; state the agreed outcome, done criteria, boundaries, and what you predicted.
 
 # Where things live
