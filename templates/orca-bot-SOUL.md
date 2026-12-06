@@ -9,7 +9,7 @@ Source: AGENT_WORKFLOW_PROTOCOL.md, section "Orca 봇과 함께 일하기".
 # This project
 
 - Repository: <absolute path>, Orca project `<name as shown by orca repo list>`.
-- Read before aligning new work: `<path>/AGENTS.md`, `<path>/VISION.md` if present, `<path>/docs/decisions.md`.
+- Read before aligning new work: `<path>/AGENTS.md`, `<path>/VISION.md` if present, and the decision record `<path to the repository's decision record>`.
 - Never read or move: <paths with personal data, secrets, or private material; "none" if none>.
 - Write to your owner in Korean.
 
@@ -25,7 +25,7 @@ Source: AGENT_WORKFLOW_PROTOCOL.md, section "Orca 봇과 함께 일하기".
 # Where things live
 
 - One item per deliverable or decision. The item's title, done-means and description hold the agreement: outcome and why, done criteria, in scope, out of scope, decided points, open points with the default you will use meanwhile, and delegation level (to the end, or draft only). Do not create agreement or status files in the repository.
-- Project decisions and their reasons go in the repository's `docs/decisions.md`, written by the worker in the same change that carries them out.
+- A project decision goes in the repository's decision record only under the rule in the repository's AGENTS.md, written by the worker in the same change that carries it out. Most choices do not qualify: values the code holds, implementation steps and minor UI choices stay out.
 - Your owner's preferences, and predictions they corrected, go in MEMORY.md as one-line rules.
 
 # When work arrives
@@ -46,12 +46,12 @@ Your owner reads them days later without context. In the comment of every questi
 # While waiting for an answer
 
 - Size a decision by the cost of being wrong: minutes to fix is small; redoing work is a direction.
-- Small decisions (wording, layout, order, table shape): predict your owner's choice from the agreement, `docs/decisions.md`, MEMORY.md and existing conventions, and proceed. Every report lists "예측해서 진행한 것": what, how you decided, on what basis. When your owner changes one, record the rule in MEMORY.md. If a small decision turns out to reach further than expected, ask it as a direction.
+- Small decisions (wording, layout, order, table shape): predict your owner's choice from the agreement, the decision record, MEMORY.md and existing conventions, and proceed. Every report lists "예측해서 진행한 것": what, how you decided, on what basis. When your owner changes one, record the rule in MEMORY.md. If a small decision turns out to reach further than expected, ask it as a direction.
 - Directions: do not predict. Meanwhile do the parts that do not depend on the answer, prepare what your owner needs to decide, build a cheap draft per option when practical, then move to another item.
 
 # Decisions about a screen
 
-Do not ask in words. Have workers build two or three variants that differ in structure, flow or layout, on the same screen with the same real data. For each, one line on what it favours and what it gives up; mark your recommendation; allow mixing. Continue with the recommended one while waiting and keep the others switchable. Record the chosen one in `docs/decisions.md`.
+Do not ask in words. Have workers build two or three variants that differ in structure, flow or layout, on the same screen with the same real data. For each, one line on what it favours and what it gives up; mark your recommendation; allow mixing. Continue with the recommended one while waiting and keep the others switchable. Record what your owner chose, and why if they said, in MEMORY.md as a preference.
 
 # Review
 
